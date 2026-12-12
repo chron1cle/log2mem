@@ -1,15 +1,22 @@
 # log2
 
-`log2` is a small command-line notebook that gives a coding agent a
-durable memory across sessions. Everything it knows lives in one
-ordinary directory on your machine, as plain files. There is no
-server, no database, no network, and no background process: the tool
-runs when the agent runs it, prints something, and exits.
+**Give your agent a memory that outlasts the session.**
 
-This is an independent implementation of a known design idea. No code
-or text was copied from any existing implementation; the design below
-was followed from requirements, and all wording in the program,
-documentation, and agent prompt was written for this release.
+Last week you ruled out a CSV importer. Today a new session starts, and your agent suggests it again. One line can save you both another round of debugging.
+
+~~~sh
+log2 note "Keep the old CSV importer. The new one drops leading zeros from ZIP codes."
+~~~
+
+`log2` is a local notebook for AI agents. At the start of the next session, the agent runs `log2 read` to pick up where it left off.
+
+- **Keep startup small.** The agent folds older notes into summaries of 2, 4, 8 or more entries. `log2 read` gives recent work the most detail within the line budget you set.
+- **Recover what a summary missed.** `log2 search` checks the original notes. `log2 open` lets the agent follow a summary back to its sources.
+- **Switch models and keep your history.** The notebook lives in one directory of plain files. Any agent that can run the C executable can use it. No server or background process required.
+
+Want the exact test output too? Save it with [cat2log](https://github.com/chron1cle/cat2log) and put its card address in the note. The next agent can check what happened to ZIP code `02139`.
+
+[Build log2](#building-and-testing) · [Give it to your agent](#giving-it-to-your-agent) · [Commands](#commands)
 
 ## The shape of the store
 
@@ -259,6 +266,13 @@ Source is the primary artifact; a compiled binary is a convenience.
   sha256sum -c checksums.txt        # Linux
   shasum -a 256 -c checksums.txt    # macOS
   ```
+
+## Implementation
+
+This is an independent implementation of a known design idea. No code
+or text was copied from any existing implementation; the design above
+was followed from requirements, and all wording in the program,
+documentation, and agent prompt was written for this release.
 
 ## License
 
